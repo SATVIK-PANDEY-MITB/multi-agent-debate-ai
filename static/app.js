@@ -337,11 +337,15 @@ for (const type of ["dragover", "dragleave", "drop"]) {
   });
 }
 document.querySelectorAll("[data-sample]").forEach((button) => button.addEventListener("click", async () => {
+  /* Until the sample has loaded, the previous image is still selected: do not analyze it. */
+  $("analyze").disabled = true;
   try {
     const blob = await (await fetch(`/samples/${button.dataset.sample}`)).blob();
     setImage(new File([blob], button.dataset.sample, { type: blob.type }));
   } catch {
     show("image-error", "The sample could not be loaded. Is the web server still running?");
+  } finally {
+    $("analyze").disabled = false;
   }
 }));
 
@@ -359,8 +363,9 @@ $("image-form").addEventListener("submit", async (event) => {
   event.preventDefault();
   if (!imageFile) { show("image-error", "Choose an image first."); return; }
   const mode = imageMode();
+  const file = imageFile;
   const body = new FormData();
-  body.append("image", imageFile);
+  body.append("image", file);
   body.append("mode", mode);
   body.append("model", $("image-model").value);
   if (mode === "qa" || mode === "chart") body.append("question", $("image-question").value);
@@ -373,6 +378,7 @@ $("image-form").addEventListener("submit", async (event) => {
   try {
     const response = await fetch("/api/image", { method: "POST", body });
     const data = await response.json();
+    if (file !== imageFile) return; // Another image was chosen meanwhile.
     if (!response.ok) throw new Error(data.error);
     const text = data.result === "NO_TEXT_FOUND" ? "No readable text was found in this image." : data.result;
     $("image-output").append(el("section", { className: "final" },

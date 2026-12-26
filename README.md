@@ -1,12 +1,12 @@
 # Multimodal Debate AI
 
-[![Tests](https://github.com/SATVIK-PANDEY-MITB/Multimodal_Debate_AI/actions/workflows/tests.yml/badge.svg)](https://github.com/SATVIK-PANDEY-MITB/Multimodal_Debate_AI/actions/workflows/tests.yml)
+[![Tests](https://github.com/SATVIK-PANDEY-MITB/multi-agent-debate-ai/actions/workflows/tests.yml/badge.svg)](https://github.com/SATVIK-PANDEY-MITB/multi-agent-debate-ai/actions/workflows/tests.yml)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue)](https://www.python.org)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
 Two AI agents answer the same question, a critic reviews them, they revise, and a judge picks the stronger answer. It also describes, reads and questions images. Everything runs locally through [Ollama](https://ollama.com): no paid API and no data leaving your machine.
 
-**[Try the demo](https://satvik-pandey-mitb.github.io/Multimodal_Debate_AI/)**: recorded runs in the real interface, nothing to install. To ask your own questions and attach your own files, [run it locally](#setup).
+**[Try the demo](https://satvik-pandey-mitb.github.io/multi-agent-debate-ai/)**: recorded runs in the real interface, nothing to install. To ask your own questions and attach your own files, [run it locally](#setup).
 
 ![Debate result showing the winning answer, the judge's reason and the scores per round](docs/screenshots/debate-result.png)
 
@@ -89,7 +89,7 @@ flowchart LR
 **Tech stack:** Python, Flask, Requests, Pillow, pypdf, python-dotenv, Ollama, and plain HTML/CSS/JavaScript with no build step.
 
 ```text
-Multimodal_Debate_AI/
+multi-agent-debate-ai/
 ├── main.py                      Command line interface
 ├── web.py                       Web server and JSON API
 ├── static/                      Web interface (HTML, CSS, JavaScript)
@@ -133,8 +133,8 @@ ollama pull moondream
 Windows (PowerShell):
 
 ```powershell
-git clone https://github.com/SATVIK-PANDEY-MITB/Multimodal_Debate_AI.git
-cd Multimodal_Debate_AI
+git clone https://github.com/SATVIK-PANDEY-MITB/multi-agent-debate-ai.git
+cd multi-agent-debate-ai
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
@@ -143,8 +143,8 @@ pip install -r requirements.txt
 macOS / Linux:
 
 ```bash
-git clone https://github.com/SATVIK-PANDEY-MITB/Multimodal_Debate_AI.git
-cd Multimodal_Debate_AI
+git clone https://github.com/SATVIK-PANDEY-MITB/multi-agent-debate-ai.git
+cd multi-agent-debate-ai
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
@@ -252,7 +252,7 @@ python evaluation/evaluate.py --rounds 1
 | Your own documents and images | No, samples only | Yes |
 | Needs Ollama | No | Yes |
 
-GitHub Pages can only host static files, and the models need a computer with enough memory, so the [demo](https://satvik-pandey-mitb.github.io/Multimodal_Debate_AI/) replays recorded runs. It uses the same page and scripts as the real app; only the network calls are replaced ([demo/demo.js](demo/demo.js)). `python demo/build.py` builds it into `site/`, which is published on the `gh-pages` branch.
+GitHub Pages can only host static files, and the models need a computer with enough memory, so the [demo](https://satvik-pandey-mitb.github.io/multi-agent-debate-ai/) replays recorded runs. It uses the same page and scripts as the real app; only the network calls are replaced ([demo/demo.js](demo/demo.js)). `python demo/build.py` builds it into `site/`, which is published on the `gh-pages` branch.
 
 ## Troubleshooting
 
@@ -286,5 +286,5 @@ The code is available under the [MIT License](LICENSE): you may use, change and 
 I built this project to explore how language models behave when they have to defend, criticize and revise their own answers. It brings together multi-agent orchestration, document retrieval, vision models, prompt and output validation, a web interface and automated testing, all on a normal laptop.
 
 - GitHub: [@SATVIK-PANDEY-MITB](https://github.com/SATVIK-PANDEY-MITB)
-- Project website: [Multimodal Debate AI demo](https://satvik-pandey-mitb.github.io/Multimodal_Debate_AI/)
-- Questions or ideas: [open an issue](https://github.com/SATVIK-PANDEY-MITB/Multimodal_Debate_AI/issues)
+- Project website: [Multimodal Debate AI demo](https://satvik-pandey-mitb.github.io/multi-agent-debate-ai/)
+- Questions or ideas: [open an issue](https://github.com/SATVIK-PANDEY-MITB/multi-agent-debate-ai/issues)

@@ -6,7 +6,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 SITE = ROOT / "site"
-REPOSITORY = "https://github.com/SATVIK-PANDEY-MITB/Multimodal_Debate_AI"
+REPOSITORY = "https://github.com/SATVIK-PANDEY-MITB/multi-agent-debate-ai"
 
 STYLE = """
 .demo-banner { background: var(--logical-soft); border-radius: 8px; padding: 12px 16px; margin-bottom: 24px; }
